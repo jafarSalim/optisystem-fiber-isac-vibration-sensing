@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="Segoe UI, Inter, system-ui, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="0.75" cy="0.2" r="1.1"><stop offset="0" stop-color="#1a1046"/><stop offset="0.55" stop-color="#0a0b24"/><stop offset="1" stop-color="#04050f"/></radialGradient>
+    <linearGradient id="core" x1="0" x2="1"><stop offset="0" stop-color="#19e3ff"/><stop offset="0.5" stop-color="#9d7bff"/><stop offset="1" stop-color="#ff3ea5"/></linearGradient>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+    <path id="fib" d="M-20,350 C220,300 420,390 640,330 S980,250 1220,300"/>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <rect width="1200" height="420" fill="url(#grid)"/>
+
+  <!-- fibre: cladding glow + core -->
+  <use href="#fib" fill="none" stroke="#9d7bff" stroke-opacity=".18" stroke-width="26" filter="url(#soft)"/>
+  <use href="#fib" fill="none" stroke="#1d2150" stroke-width="12"/>
+  <use href="#fib" fill="none" stroke="url(#core)" stroke-width="2.6" filter="url(#glow)"/>
+
+  <!-- five WDM channels travelling down the fibre -->
+  <g filter="url(#glow)">
+    <circle r="5" fill="#ff3ea5"><animateMotion dur="5s" repeatCount="indefinite" begin="0s"><mpath href="#fib"/></animateMotion></circle>
+    <circle r="5" fill="#ffc23d"><animateMotion dur="5s" repeatCount="indefinite" begin="-1s"><mpath href="#fib"/></animateMotion></circle>
+    <circle r="6" fill="#19e3ff"><animateMotion dur="5s" repeatCount="indefinite" begin="-2s"><mpath href="#fib"/></animateMotion></circle>
+    <circle r="5" fill="#8cff5a"><animateMotion dur="5s" repeatCount="indefinite" begin="-3s"><mpath href="#fib"/></animateMotion></circle>
+    <circle r="5" fill="#9d7bff"><animateMotion dur="5s" repeatCount="indefinite" begin="-4s"><mpath href="#fib"/></animateMotion></circle>
+  </g>
+
+  <!-- the real event: a knock on the cable -->
+  <g transform="translate(700 318)">
+    <circle r="6" fill="#9d7bff" filter="url(#glow)"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>
+    <circle r="10" fill="none" stroke="#9d7bff" stroke-width="2"><animate attributeName="r" values="8;60" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2s" repeatCount="indefinite"/></circle>
+    <circle r="10" fill="none" stroke="#9d7bff" stroke-width="2"><animate attributeName="r" values="8;60" dur="2s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2s" begin="1s" repeatCount="indefinite"/></circle>
+    <text x="14" y="-22" font-size="13" fill="#c9b8ff">real knock</text>
+  </g>
+  <!-- a neighbour that changes power: a ghost source -->
+  <g transform="translate(420 362)">
+    <rect x="-34" y="10" width="68" height="22" rx="11" fill="#ff5a5a" fill-opacity=".15" stroke="#ff5a5a" stroke-opacity=".7"/>
+    <text y="26" text-anchor="middle" font-size="12" fill="#ff9a9a">pilot dither<animate attributeName="opacity" values="1;.35;1" dur="0.9s" repeatCount="indefinite"/></text>
+  </g>
+
+  <!-- scope -->
+  <g>
+    <rect x="770" y="42" width="390" height="210" rx="14" fill="#0b0f2a" fill-opacity=".85" stroke="#2c3474"/>
+    <text x="790" y="68" font-size="13" fill="#8f9bd0" letter-spacing="1">SENSING TRACE · 0.3–3 kHz</text>
+    <line x1="790" x2="1140" y1="150" y2="150" stroke="#2c3474"/>
+    <path d="M790.0,143.8 L791.6,132.5 L793.2,124.5 L794.8,121.4 L796.4,123.3 L798.0,129.3 L799.6,137.3 L801.2,144.8 L802.8,150.1 L804.4,152.2 L806.0,151.2 L807.6,148.2 L809.2,144.7 L810.8,141.9 L812.4,140.2 L814.0,139.6 L815.6,139.0 L817.2,137.5 L818.8,134.6 L820.4,130.5 L822.0,126.5 L823.6,124.1 L825.2,125.0 L826.8,130.0 L828.4,139.1 L830.0,150.7 L831.6,162.4 L833.2,171.9 L834.7,177.0 L836.3,177.0 L837.9,172.3 L839.5,164.8 L841.1,156.6 L842.7,150.1 L844.3,146.7 L845.9,146.8 L847.5,149.5 L849.1,153.5 L850.7,157.3 L852.3,160.0 L853.9,161.4 L855.5,162.1 L857.1,163.2 L858.7,165.3 L860.3,168.7 L861.9,172.6 L863.5,175.6 L865.1,176.1 L866.7,172.8 L868.3,165.4 L869.9,154.8 L871.5,142.9 L873.1,132.4 L874.7,125.4 L876.3,123.4 L877.9,126.5 L879.5,133.2 L881.1,141.6 L882.7,149.1 L884.3,153.9 L885.9,155.1 L887.5,153.0 L889.1,148.9 L890.7,144.2 L892.3,140.5 L893.9,138.1 L895.5,136.9 L897.1,136.0 L898.7,134.5 L900.3,131.9 L901.9,128.4 L903.5,125.0 L905.1,123.5 L906.7,125.2 L908.3,130.9 L909.9,140.2 L911.5,151.6 L913.1,162.8 L914.7,171.3 L916.3,175.3 L917.9,174.1 L919.5,168.5 L921.1,160.4 L922.6,152.2 L924.2,146.0 L925.8,143.4 L927.4,144.5 L929.0,148.4 L930.6,153.5 L932.2,158.3 L933.8,161.8 L935.4,163.8 L937.0,164.8 L938.6,165.9 L940.2,167.9 L941.8,170.8 L943.4,174.1 L945.0,176.3 L946.6,176.0 L948.2,172.0 L949.8,164.2 L951.4,153.6 L953.0,142.3 L954.6,132.6 L956.2,126.8 L957.8,126.0 L959.4,130.1 L961.0,137.6 L962.6,146.2 L964.2,153.5 L965.8,157.6 L967.4,157.8 L969.0,154.6 L970.6,149.3 L972.2,143.6 L973.8,139.0 L975.4,136.0 L977.0,134.4 L978.6,133.4 L980.2,132.1 L981.8,129.8 L983.4,120.4 L985.0,107.8 L986.6,100.2 L988.2,99.9 L989.8,107.6 L991.4,122.2 L993.0,141.1 L994.6,160.5 L996.2,176.6 L997.8,186.4 L999.4,188.6 L1001.0,183.5 L1002.6,173.3 L1004.2,160.9 L1005.8,149.3 L1007.4,140.9 L1008.9,136.8 L1010.5,136.9 L1012.1,140.1 L1013.7,145.2 L1015.3,151.0 L1016.9,156.8 L1018.5,162.6 L1020.1,168.6 L1021.7,174.8 L1023.3,180.7 L1024.9,185.2 L1026.5,186.9 L1028.1,184.4 L1029.7,177.2 L1031.3,165.7 L1032.9,151.6 L1034.5,137.7 L1036.1,126.6 L1037.7,120.9 L1039.3,121.4 L1040.9,127.8 L1042.5,138.1 L1044.1,149.5 L1045.7,159.1 L1047.3,164.7 L1048.9,165.4 L1050.5,161.7 L1052.1,155.0 L1053.7,147.3 L1055.3,140.3 L1056.9,134.8 L1058.5,131.0 L1060.1,128.5 L1061.7,126.3 L1063.3,124.1 L1064.9,122.0 L1066.5,121.0 L1068.1,122.3 L1069.7,126.7 L1071.3,134.5 L1072.9,145.0 L1074.5,156.2 L1076.1,165.9 L1077.7,171.8 L1079.3,172.5 L1080.9,168.1 L1082.5,159.7 L1084.1,149.8 L1085.7,141.0 L1087.3,135.7 L1088.9,134.9 L1090.5,138.6 L1092.1,145.4 L1093.7,153.5 L1095.3,160.8 L1096.8,166.2 L1098.4,169.4 L1100.0,170.9 L1101.6,171.7 L1103.2,172.6 L1104.8,174.0 L1106.4,175.4 L1108.0,175.6 L1109.6,173.6 L1111.2,168.4 L1112.8,160.3 L1114.4,150.4 L1116.0,140.7 L1117.6,133.6 L1119.2,130.7 L1120.8,132.8 L1122.4,139.2 L1124.0,148.1 L1125.6,156.9 L1127.2,163.2 L1128.8,165.3 L1130.4,163.0 L1132.0,157.0 L1133.6,149.2 L1135.2,141.4 L1136.8,135.3 L1138.4,131.5 L1140.0,129.8" fill="none" stroke="#ff5a5a" stroke-width="1.8">
+      <animate attributeName="opacity" values="1;1;0.08;0.08;1" keyTimes="0;0.35;0.5;0.9;1" dur="7s" repeatCount="indefinite"/>
+    </path>
+    <path d="M790.0,150.0 L791.6,148.3 L793.2,146.7 L794.8,145.0 L796.4,143.5 L798.0,142.1 L799.6,140.7 L801.2,139.5 L802.8,138.5 L804.4,137.6 L806.0,136.9 L807.6,136.4 L809.2,136.1 L810.8,136.0 L812.4,136.1 L814.0,136.4 L815.6,136.9 L817.2,137.6 L818.8,138.4 L820.4,139.5 L822.0,140.6 L823.6,142.0 L825.2,143.4 L826.8,144.9 L828.4,146.5 L830.0,148.2 L831.6,149.9 L833.2,151.6 L834.7,153.2 L836.3,154.8 L837.9,156.4 L839.5,157.8 L841.1,159.2 L842.7,160.4 L844.3,161.4 L845.9,162.3 L847.5,163.0 L849.1,163.6 L850.7,163.9 L852.3,164.0 L853.9,163.9 L855.5,163.6 L857.1,163.2 L858.7,162.5 L860.3,161.6 L861.9,160.6 L863.5,159.4 L865.1,158.1 L866.7,156.7 L868.3,155.2 L869.9,153.6 L871.5,151.9 L873.1,150.2 L874.7,148.6 L876.3,146.9 L877.9,145.3 L879.5,143.7 L881.1,142.3 L882.7,140.9 L884.3,139.7 L885.9,138.6 L887.5,137.7 L889.1,137.0 L890.7,136.5 L892.3,136.1 L893.9,136.0 L895.5,136.1 L897.1,136.3 L898.7,136.8 L900.3,137.5 L901.9,138.3 L903.5,139.3 L905.1,140.5 L906.7,141.8 L908.3,143.2 L909.9,144.7 L911.5,146.3 L913.1,148.0 L914.7,149.6 L916.3,151.3 L917.9,153.0 L919.5,154.6 L921.1,156.2 L922.6,157.6 L924.2,159.0 L925.8,160.2 L927.4,161.3 L929.0,162.2 L930.6,162.9 L932.2,163.5 L933.8,163.8 L935.4,164.0 L937.0,163.9 L938.6,163.7 L940.2,163.2 L941.8,162.6 L943.4,161.8 L945.0,160.8 L946.6,159.6 L948.2,158.3 L949.8,156.9 L951.4,155.4 L953.0,153.8 L954.6,152.2 L956.2,150.5 L957.8,148.8 L959.4,147.1 L961.0,145.5 L962.6,143.9 L964.2,142.5 L965.8,141.1 L967.4,139.9 L969.0,138.8 L970.6,137.9 L972.2,137.1 L973.8,136.5 L975.4,136.2 L977.0,136.0 L978.6,136.0 L980.2,136.3 L981.8,136.7 L983.4,130.9 L985.0,121.7 L986.6,115.9 L988.2,114.4 L989.8,117.2 L991.4,123.8 L993.0,133.1 L994.6,143.6 L996.2,154.0 L997.8,162.7 L999.4,168.9 L1001.0,172.0 L1002.6,172.0 L1004.2,169.3 L1005.8,164.8 L1007.4,159.4 L1008.9,154.4 L1010.5,150.5 L1012.1,148.5 L1013.7,148.6 L1015.3,150.8 L1016.9,154.6 L1018.5,159.4 L1020.1,164.4 L1021.7,168.7 L1023.3,171.7 L1024.9,173.0 L1026.5,172.4 L1028.1,169.9 L1029.7,166.0 L1031.3,161.3 L1032.9,156.2 L1034.5,151.4 L1036.1,147.4 L1037.7,144.6 L1039.3,143.0 L1040.9,142.6 L1042.5,143.2 L1044.1,144.2 L1045.7,145.3 L1047.3,146.2 L1048.9,146.4 L1050.5,145.9 L1052.1,144.5 L1053.7,142.5 L1055.3,140.0 L1056.9,137.4 L1058.5,135.0 L1060.1,133.2 L1061.7,132.1 L1063.3,131.9 L1064.9,132.6 L1066.5,134.1 L1068.1,136.2 L1069.7,138.7 L1071.3,141.3 L1072.9,143.7 L1074.5,145.8 L1076.1,147.5 L1077.7,148.8 L1079.3,149.7 L1080.9,150.3 L1082.5,150.9 L1084.1,151.5 L1085.7,152.3 L1087.3,153.4 L1088.9,154.8 L1090.5,156.5 L1092.1,158.4 L1093.7,160.3 L1095.3,162.1 L1096.8,163.6 L1098.4,164.8 L1100.0,165.5 L1101.6,165.7 L1103.2,165.5 L1104.8,164.8 L1106.4,163.8 L1108.0,162.6 L1109.6,161.3 L1111.2,159.9 L1112.8,158.7 L1114.4,157.4 L1116.0,156.3 L1117.6,155.2 L1119.2,154.0 L1120.8,152.9 L1122.4,151.6 L1124.0,150.2 L1125.6,148.6 L1127.2,146.9 L1128.8,145.1 L1130.4,143.3 L1132.0,141.6 L1133.6,140.0 L1135.2,138.6 L1136.8,137.4 L1138.4,136.6 L1140.0,136.0" fill="none" stroke="#8cff5a" stroke-width="2.2" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.25;0.25;1;1;0.25" keyTimes="0;0.35;0.5;0.9;1" dur="7s" repeatCount="indefinite"/>
+    </path>
+    <text x="790" y="236" font-size="13.5" fill="#ff9a9a">measured: XPM ghosts from neighbours
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.35;0.45;0.92;1" dur="7s" repeatCount="indefinite"/></text>
+    <text x="790" y="236" font-size="13.5" fill="#b9ff9a" opacity="0">after self-calibrating cancellation
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.4;0.5;0.9;1" dur="7s" repeatCount="indefinite"/></text>
+  </g>
+
+  <!-- title -->
+  <g transform="translate(52 78)">
+    <text font-size="14" fill="#19e3ff" letter-spacing="3">FIBRE ISAC · OPTISYSTEM + MATLAB + PYTHON TWIN</text>
+    <text y="50" font-size="40" font-weight="700" fill="#f1f3ff">Vibration sensing on</text>
+    <text y="98" font-size="40" font-weight="700" fill="url(#core)">live 16-QAM channels</text>
+    <text y="134" font-size="16.5" fill="#aab3e0">Neighbours' power changes write phase that looks like vibration.</text>
+    <text y="158" font-size="16.5" fill="#aab3e0">A kernel learnt from the traffic itself takes it out again.</text>
+  </g>
+  <g font-size="13" transform="translate(52 268)">
+    <rect width="174" height="28" rx="14" fill="#19e3ff" fill-opacity=".12" stroke="#19e3ff" stroke-opacity=".6"/><text x="87" y="19" text-anchor="middle" fill="#9cf2ff">800 km · 5 × 32 GBd</text>
+    <rect x="186" width="196" height="28" rx="14" fill="#8cff5a" fill-opacity=".12" stroke="#8cff5a" stroke-opacity=".6"/><text x="284" y="19" text-anchor="middle" fill="#c4ff9e">pilot ghosts −25 to −41 dB</text>
+    <rect x="394" width="206" height="28" rx="14" fill="#ff3ea5" fill-opacity=".12" stroke="#ff3ea5" stroke-opacity=".6"/><text x="497" y="19" text-anchor="middle" fill="#ffa3d2">no quiet calibration needed</text>
+  </g>
+</svg>

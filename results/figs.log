@@ -1,0 +1,72 @@
+comm [(-4, np.float64(20.69), np.float64(20.29)), (-2, np.float64(20.36), np.float64(20.01)), (0, np.float64(18.1), np.float64(17.8)), (1, np.float64(16.46), np.float64(16.16)), (2, np.float64(14.63), np.float64(14.3)), (3, np.float64(12.68), np.float64(12.31)), (4, np.float64(10.65), np.float64(10.21)), (5, np.float64(8.54), np.float64(8.05))]
+{
+ "0.0": {
+  "P_dbm": 0.0,
+  "ghost1300_raw_mrad": 22.17,
+  "ghost1300_clean_mrad": 0.99,
+  "ghost2150_raw_mrad": 11.03,
+  "ghost2150_clean_mrad": 0.17,
+  "step_raw_mrad": 382.19,
+  "step_clean_mrad": 18.51,
+  "rms_raw_mrad": 144.93,
+  "rms_clean_mrad": 7.61,
+  "white_floor_mrad": 3.26,
+  "events": {
+   "raw": [
+    [
+     20.0,
+     22.4
+    ],
+    [
+     36.0,
+     37.6
+    ]
+   ],
+   "clean": [
+    [
+     35.2,
+     39.2
+    ]
+   ],
+   "truth": [
+    [
+     35.2,
+     39.2
+    ]
+   ]
+  }
+ },
+ "3.0": {
+  "P_dbm": 3.0,
+  "ghost1300_raw_mrad": 44.26,
+  "ghost1300_clean_mrad": 2.6,
+  "ghost2150_raw_mrad": 21.9,
+  "ghost2150_clean_mrad": 0.19,
+  "step_raw_mrad": 764.85,
+  "step_clean_mrad": 36.54,
+  "rms_raw_mrad": 289.22,
+  "rms_clean_mrad": 15.13,
+  "white_floor_mrad": 6.03,
+  "events": {
+   "raw": [
+    [
+     19.2,
+     23.2
+    ]
+   ],
+   "clean": [
+    [
+     35.2,
+     39.2
+    ]
+   ],
+   "truth": [
+    [
+     35.2,
+     39.2
+    ]
+   ]
+  }
+ }
+}
+figures written
